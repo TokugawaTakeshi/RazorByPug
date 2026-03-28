@@ -1,0 +1,14 @@
+mixin using(polymorphicParameter)
+
+  if typeof polymorphicParameter === "string"
+
+    |
+    | @using #{ polymorphicParameter }
+    |
+
+  else if Array.isArray(polymorphicParameter)
+
+    each reference in polymorphicParameter
+      |
+      | @using #{ reference }
+      |

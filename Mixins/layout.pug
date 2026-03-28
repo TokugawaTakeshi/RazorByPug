@@ -1,0 +1,5 @@
+mixin layout(layoutName)
+
+  |
+  | @layout #{ layoutName.replaceAll("/", ".").replace(/.razor$/, "") }
+  |

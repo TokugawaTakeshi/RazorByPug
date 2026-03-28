@@ -1,0 +1,17 @@
+{
+  "name": "razor-by-pug",
+  "version": "0.0.0",
+  "description": "Pug mixins for the outputting of the Razor code instead of plain HTML.",
+  "keywords": [
+    "razor"
+  ],
+  "author": {
+    "name": "Takeshi Tokugawa",
+    "email": "tokugawa.takesi@gmail.com"
+  },
+  "license": "MIT",
+  "files": [
+    "Mixins",
+    "Mixins.pug"
+  ]
+}
