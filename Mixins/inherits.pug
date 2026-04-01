@@ -1,4 +1,3 @@
 mixin inherits(reference)
 
-  | @inherits #{ reference }
-  |
+  rbp-inherits= reference.replaceAll("/", ".").replace(/.razor(?:.cs)?$/, "")

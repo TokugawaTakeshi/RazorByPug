@@ -2,7 +2,6 @@ mixin StyleSheetsFromAssets(namespaceLikePaths)
 
   each namespaceLikePath in namespaceLikePaths
 
-    link(
-      rel="stylesheet"
-      data-razor_asset=`_content/${ namespaceLikePath }`
+    rbp-stylesheet(
+      asset=`_content/${ namespaceLikePath }`
     )

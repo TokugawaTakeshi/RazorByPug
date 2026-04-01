@@ -1,0 +1,11 @@
+<TemporaryRoot>
+
+  <rbp-inherits>Microsoft.AspNetCore.Components.LayoutComponentBase</rbp-inherits>
+
+  <main class="AccessControlLayout" lang="en">
+    <form class="AccessControlLayout-Form">
+      <Body/>
+    </form>
+  </main>
+
+</TemporaryRoot>

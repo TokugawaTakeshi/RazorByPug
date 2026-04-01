@@ -1,5 +1,3 @@
 mixin layout(layoutName)
 
-  |
-  | @layout #{ layoutName.replaceAll("/", ".").replace(/.razor$/, "") }
-  |
+  rbp-layout= layoutName.replaceAll("/", ".").replace(/.razor(?:.cs)?$/, "")

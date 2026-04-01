@@ -1,0 +1,37 @@
+<TemporaryRoot>
+
+  <rbp-using>YamatoDaiwa.Frontend.GUI_Components.Controls.Validatables.TextBox</rbp-using>
+  <rbp-using>YamatoDaiwa.Frontend.GUI_Components.Controls.Buttons.Plain</rbp-using>
+
+  <rbp-layout>Layouts.AccessControl.AccessControlLayout</rbp-layout>
+
+  <PageTitle>@localization.metadata.title</PageTitle>
+
+  <HeadContent>
+    <rbp-stylesheet asset="_content/SampleApp.Shared/layouts/AccessControlLayout.css"></rbp-stylesheet>
+    <rbp-stylesheet asset="_content/SampleApp.Shared/pages/AccessControl/SigningInPage.css"/>
+  </HeadContent>
+
+  <h1 class="SigningInPage-TopHeading">@localization.metadata</h1>
+
+  <TextBox
+    class="SigningInPage-TextBox"
+    label="Email Address"
+    payload="@controlsPayload.emailAddress"
+    validityHighlightingActivationMode="@validityHighlightingActivationMode"
+    at-ref="@emailAddressTextBox"></TextBox>
+
+  <TextBox
+    class="SigningInPage-TextBox"
+    label="Password"
+    payload="@controlsPayload.password"
+    validityHighlightingActivationMode="@validityHighlightingActivationMode"
+    at-ref="@passwordTextBox"
+  />
+
+  <div class="SigningInPage-BottomActionBar">
+    <a href="#">Forgot password</a>
+    <Button label="SignIn" HTML_Type="@Button.HTML_Types.submit" onClick="@onSubmittingButtonClicked"></Button>
+  </div>
+
+</TemporaryRoot>

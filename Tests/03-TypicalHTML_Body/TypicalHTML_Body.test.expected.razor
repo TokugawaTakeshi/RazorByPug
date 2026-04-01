@@ -1,0 +1,40 @@
+@using YamatoDaiwa.Frontend.GUI_Components.Controls.Validatables.TextBox
+@using YamatoDaiwa.Frontend.GUI_Components.Controls.Buttons.Plain
+
+@layout Layouts.AccessControl.AccessControlLayout
+
+
+<PageTitle>@localization.metadata.title</PageTitle>
+
+<HeadContent>
+  <link rel="stylesheet" href=@Assets["_content/SampleApp.Shared/layouts/AccessControlLayout.css"] />
+  <link rel="stylesheet" href=@Assets["_content/SampleApp.Shared/pages/AccessControl/SigningInPage.css"] />
+</HeadContent>
+
+
+<h1 class="SigningInPage-TopHeading">@(localization.metadata)</h1>
+
+<TextBox
+  class="SigningInPage-TextBox"
+  label="Email Address"
+  payload="@controlsPayload.emailAddress"
+  validityHighlightingActivationMode="@validityHighlightingActivationMode"
+  @ref="@emailAddressTextBox"
+/>
+
+<TextBox
+  class="SigningInPage-TextBox"
+  label="Password"
+  payload="@controlsPayload.password"
+  validityHighlightingActivationMode="@validityHighlightingActivationMode"
+  @ref="@passwordTextBox"
+/>
+
+<div class="SigningInPage-BottomActionBar">
+  <a href="#">Forgot password</a>
+  <Button
+    label="SignIn"
+    HTML_Type="@Button.HTML_Types.submit"
+    onClick="@onSubmittingButtonClicked"
+  />
+</div>

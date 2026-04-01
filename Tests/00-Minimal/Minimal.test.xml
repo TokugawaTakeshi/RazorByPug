@@ -1,0 +1,9 @@
+<TemporaryRoot>
+
+  <rbp-inherits>Microsoft.AspNetCore.Components.LayoutComponentBase</rbp-inherits>
+
+  <div class="MainLayout">
+    <Body></Body>
+  </div>
+
+</TemporaryRoot>
