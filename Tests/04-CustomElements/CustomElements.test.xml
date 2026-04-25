@@ -1,0 +1,13 @@
+<TemporaryRoot>
+  <rbp-inherits>Microsoft.AspNetCore.Components.LayoutComponentBase</rbp-inherits>
+
+  <rbp-using>YamatoDaiwa.Frontend.GUI_Components.BlockingLoadingOverlay</rbp-using>
+  <rbp-using>YamatoDaiwa.Frontend.GUI_Components.Snackbar</rbp-using>
+
+  <Body></Body>
+
+  <BlockingLoadingOverlay></BlockingLoadingOverlay>
+
+  <Snackbar/>
+
+</TemporaryRoot>

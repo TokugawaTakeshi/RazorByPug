@@ -34,6 +34,7 @@ export default class InterimXML_CompatibleCodeNormalizer {
   private static readonly defaultEmptyLinesDirectives: ReadonlyMap<string, number> = new Map([
     [ "rbp-inherits|*", 2 ],
     [ "rbp-layout|*", 2 ],
+    [ "rbp-inherits|rbp-layout", 1 ],
     [ "rbp-using|rbp-using", 0 ],
     [ "rbp-using|rbp-layout", 1 ],
     [ "PageTitle|HeadContent", 1 ],
@@ -148,7 +149,13 @@ export default class InterimXML_CompatibleCodeNormalizer {
 
       case 0: {
 
-        this.linesOfOutputCode.push(`${ this.indentationCoordinator.insertIndent() }<${ tagName }>`);
+        this.linesOfOutputCode.push(
+          [
+            `${ this.indentationCoordinator.insertIndent() }<${ tagName }`,
+            isSelfClosingTag ? "/>" : ">"
+          ].join("")
+        );
+
         indexOfCodeLineWithTagOpening = this.linesOfOutputCode.length - 1;
 
         break;
@@ -160,7 +167,10 @@ export default class InterimXML_CompatibleCodeNormalizer {
         const [ attributeName, attributeValue ]: Readonly<[ string, string ]> = getOneEntryOfMap(attributes);
 
         this.linesOfOutputCode.push(
-          `${ this.indentationCoordinator.insertIndent() }<${ tagName } ${ attributeName }="${ attributeValue }">`
+          [
+            `${ this.indentationCoordinator.insertIndent() }<${ tagName } ${ attributeName }="${ attributeValue }"`,
+            isSelfClosingTag ? "/>" : ">"
+          ].join("")
         );
 
         indexOfCodeLineWithTagOpening = this.linesOfOutputCode.length - 1;

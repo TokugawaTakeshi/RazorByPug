@@ -1,41 +1,42 @@
 # Razor by Pug
 
-The tools for the transpiling of a XML-compatible code originally from a Pug code to a Razor code.
+The tools for transpiling XML-compatible code, originally written as Pug code, to Razor code.
 Includes:
 
-+ The Pug mixins for the writing of an initial code
-+ The normalizer of interim XML compatible code to valid Razor code.
++ The Pug mixins for writing the initial code
++ The normalizer of the interim XML-compatible code to valid Razor code
 
-In that way, to get the output Razor code from the Pug code, it is required:
+Thus, to get the output Razor code from the Pug code, it is required to:
 
-1. Write the initial Pug code according the [following conventions](#writing-of-the-initial-code)
+1. Write the initial Pug code according to the [following conventions](#writing-of-the-initial-code)
 2. Compile it to the interim XML-compatible code. The plain Pug compiler is enough.
 3. Compile the interim XML-compatible code to final Razor code. 
    That is what this package does (see [Node.js API](#nodejs-api))
 
-The [@yamato-daiwa/automation](https://www.npmjs.com/package/@yamato-daiwa/automation) can do second and third
+The [@yamato-daiwa/automation](https://www.npmjs.com/package/@yamato-daiwa/automation) can do the second and third
   steps at once since version 0.9. 
 
 The output code is formatted.
+Currently, the formatting is not configurable.
 
 
 ## Writing of the Initial Code
-### Including of the Pug Mixins
+### Including the Pug Mixins
 
-Include the following file to each yor `razor.pug` file:
+Include the following file in each of your `razor.pug` files:
 
 ```
 include [RELATIVE_PATH_TO]/node_modules/razor-by-pug/Mixins.pug
 ```
 
-`[RELATIVE_PATH_TO]` will be depends on a position of parent directory of target `.pug`-file in relation
-  to `node_modules` directory, usually `[RELATIVE_PATH_TO]` is something like `../../`. 
+`[RELATIVE_PATH_TO]` depends on the position of the parent directory of the target `.pug` file in relation
+  to the `node_modules` directory; usually, `[RELATIVE_PATH_TO]` is something like `../../`. 
 
 
 ### Attributes
 #### Dynamic Values
 
-All dynamic values must be wrapped with double quotations to be correctly processed.
+All dynamic values must be wrapped with double quotes to be correctly processed.
 
 ```pug
 //- Do
@@ -48,8 +49,8 @@ All dynamic values must be wrapped with double quotations to be correctly proces
 
 ### At-attributes
 
-The at-attributes like `@ref` are not XML-compatable.
-Specify `at-` prefix instead of `@`:
+The at-attributes like `@ref` are not XML-compatible.
+Specify the `at-` prefix instead of `@`:
 
 ```pug
 // Do
@@ -68,8 +69,8 @@ button(
 ### Mixins
 #### <code>Body</code>
 
-Corresponding to [`@Body` directive](https://learn.microsoft.com/en-us/aspnet/core/blazor/components/layouts?view=aspnetcore-10.0#create-a-layout-component).
-No parameters, children nodes or usage variations.
+Corresponds to the [`@Body` directive](https://learn.microsoft.com/en-us/aspnet/core/blazor/components/layouts?view=aspnetcore-10.0#create-a-layout-component).
+No parameters, child nodes or usage variations.
 
 <dl>
   <dt>Source Pug Code</dt>
@@ -83,8 +84,8 @@ No parameters, children nodes or usage variations.
 
 #### <code>inherits</code>
 
-Corresponding to [`@inherits` directive](https://learn.microsoft.com/en-us/aspnet/core/mvc/views/razor?view=aspnetcore-10.0#inherits).
-Must be specified with either fully qualified name of target class or a path to this class relative to project root
+Corresponds to the [`@inherits` directive](https://learn.microsoft.com/en-us/aspnet/core/mvc/views/razor?view=aspnetcore-10.0#inherits).
+Must be specified with either the fully qualified name of the target class or a path to this class relative to the project root
   (`/` separators and `.razor` or `razor.cs` filename extensions will be correctly processed).
 
 <dl>
@@ -99,8 +100,8 @@ Must be specified with either fully qualified name of target class or a path to 
 
 #### <code>layout</code>
 
-Corresponding to [`@layout` directive](https://learn.microsoft.com/en-us/aspnet/core/mvc/views/razor?view=aspnetcore-10.0#layout).
-Must be specified with either fully qualified name of target class or a path to this class relative to project root
+Corresponds to the [`@layout` directive](https://learn.microsoft.com/en-us/aspnet/core/mvc/views/razor?view=aspnetcore-10.0#layout).
+Must be specified with either the fully qualified name of the target class or a path to this class relative to the project root
   (`/` separators and `.razor` or `razor.cs` filename extensions will be correctly processed).
 
 <dl>
@@ -115,8 +116,8 @@ Must be specified with either fully qualified name of target class or a path to 
 
 #### <code>page</code>
 
-Corresponding to [`@page` directive](https://learn.microsoft.com/en-us/aspnet/core/mvc/views/razor?view=aspnetcore-10.0#page).
-Must be specific with a valid route.
+Corresponds to the [`@page` directive](https://learn.microsoft.com/en-us/aspnet/core/mvc/views/razor?view=aspnetcore-10.0#page).
+Must be specified with a valid route.
 
 <dl>
   <dt>Source Pug Code</dt>
@@ -128,20 +129,20 @@ Must be specific with a valid route.
 </dl>
 
 
-### <code>StyleSheetsFromAssets</code>
+#### <code>StyleSheetsFromAssets</code>
 
-Used to generate the `link` with referencec to assets like:  
+Used to generate the `link` elements with references to assets, like:  
 
 ```cml
 <link rel="stylesheet" href="@Assets["_content/MainApplication.Shared/layouts/AccessControlLayout.css"]" />
 <link rel="stylesheet" href="@Assets["_content/MainApplication.Shared/pages/AccessControl/SigningInPage.css"]" />
 ```
 
-Such syntax is not XML-compatible because including the nested quotes thus can not be retrieved from the pure Pug.
-Ever [blazorfmt](https://www.nuget.org/packages/BlazorLore.Format.Cli/1.0.1) can't handle it.
-At the same time, the external quotations are optional.
+Such syntax is not XML-compatible because it includes the nested quotes, thus it can not be retrieved from the pure Pug.
+Even [blazorfmt](https://www.nuget.org/packages/BlazorLore.Format.Cli/1.0.1) can't handle it.
+At the same time, the external quotes are optional.
 
-Instead, this mixin output `rbp-stylesheet` syntetic tag with `asset` attribute.
+Instead, this mixin outputs the `rbp-stylesheet` synthetic tag with the `asset` attribute.
 
 <dl>
   <dt>Source Pug Code</dt>
@@ -164,10 +165,10 @@ Instead, this mixin output `rbp-stylesheet` syntetic tag with `asset` attribute.
 </dl>
 
 
-### <kbd>using</kbd>
+#### <kbd>using</kbd>
 
 The [@using directive](https://learn.microsoft.com/en-us/aspnet/core/mvc/views/razor?view=aspnetcore-10.0#using).
-Accepts either string with a single fully qualified name or the array of such names. 
+Accepts either a string with a single fully qualified name or an array of such names. 
 
 <dl>
   <dt>Source Pug Code</dt>
@@ -193,8 +194,8 @@ Accepts either string with a single fully qualified name or the array of such na
 ## Node.js API
 ### `InterimXML_CompatibleCodeNormalizer` class
 
-Has just one public member – the public static method which doing all work. 
-Accepting the XML-compatable code and, optionally, the options, and returns the output Razor code.
+Has just one public member – the public static method which does all the work. 
+It accepts the XML-compatible code and, optionally, the options, and returns the output Razor code.
 
 #### `normalize` static method
 
@@ -219,9 +220,9 @@ Accepting the XML-compatable code and, optionally, the options, and returns the 
           <dd>Yes</dd>
           <dt>Description</dt>
           <dd>
-            The interim XML compatible code. 
-            If the source Pug code has been written according above conventions, the interim XML compatible code can
-              be generated by plain Pug compiler.
+            The interim XML-compatible code. 
+            If the source Pug code has been written according to the above conventions, the interim XML-compatible code
+              can be generated by the plain Pug compiler.
           </dd>
         </dl>
       </dd>
@@ -244,14 +245,14 @@ Accepting the XML-compatable code and, optionally, the options, and returns the 
                   <dd><code>Map</code></dd>
                   <dt>Keys</dt>
                   <dd>
-                    Two tags names separated <code>|</code>, e.g. <code>tagA|tagB</code>
-                      what means "between tag TagA and tag TagB".
-                    Instad of the second tag, the wildcard "*" is suported what means any tag.
+                    Two tag names separated by <code>|</code>, e.g. <code>tagA|tagB</code>,
+                      which means "between tag TagA and tag TagB".
+                    Instead of the second tag, the wildcard "*" is supported, which means any tag.
                   </dd>
                   <dt>Value</dt>
-                  <dd>The number of lines between target tags</dd>
+                  <dd>The number of lines between the target tags</dd>
                   <dt>Description</dt>
-                  <dd>The specification how to insert the empty line between the tags for readability.</dd>
+                  <dd>The specification of how to insert the empty lines between the tags for readability.</dd>
                 </dl>
               </dd>
             </dl>
