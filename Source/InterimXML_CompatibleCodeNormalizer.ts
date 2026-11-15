@@ -52,6 +52,7 @@ export default class InterimXML_CompatibleCodeNormalizer {
   private currentlyIteratedDepthLevel__numerationFrom0: number = 0;
   private currentNodeNumberAmongChildren__numerationFrom1: number = 1;
   private previousNodeByDepthLevels__numerationFrom1: Array<XMLDOM.Node | undefined> = [];
+  private mustExpectControlStructureClosingBracket: boolean = false;
 
 
   /* ━━━ Public Method ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
@@ -254,6 +255,30 @@ export default class InterimXML_CompatibleCodeNormalizer {
   private processTextTypeNode(targetXML_Node: XMLDOM.Text): void {
 
     const rawTextContent: string = targetXML_Node.textContent ?? "";
+    const trimmedTextContent: string = rawTextContent.trim();
+
+    if (
+      rawTextContent.startsWith("@if") ||
+        rawTextContent.startsWith("@for") ||
+        rawTextContent.startsWith("@foreach")
+    ) {
+
+      this.linesOfOutputCode.push(`${ this.indentationCoordinator.insertIndent() }${ trimmedTextContent }`);
+      this.indentationCoordinator.incrementIndent();
+      this.mustExpectControlStructureClosingBracket = true;
+
+      return;
+
+    }
+
+
+    if (trimmedTextContent === "}" && this.mustExpectControlStructureClosingBracket) {
+      this.linesOfOutputCode.push(`${ this.indentationCoordinator.decrementIndentAndInsert() }}`);
+      this.mustExpectControlStructureClosingBracket = false;
+      return;
+    }
+
+
     const hasAtLeastOneLineBreak: boolean = rawTextContent.includes("\n");
 
     if (hasAtLeastOneLineBreak) {
@@ -325,6 +350,16 @@ export default class InterimXML_CompatibleCodeNormalizer {
 
     switch (targetElementNode.nodeName) {
 
+      case "rpb-empty_line": {
+        this.linesOfOutputCode.push("");
+        return true;
+      }
+
+      case "rbp-page": {
+        this.linesOfOutputCode.push(InterimXML_CompatibleCodeNormalizer.generatePageDirective(targetElementNode));
+        return true;
+      }
+
       case "rbp-using": {
         this.linesOfOutputCode.push(InterimXML_CompatibleCodeNormalizer.generateUsingDirective(targetElementNode));
         return true;
@@ -374,6 +409,7 @@ export default class InterimXML_CompatibleCodeNormalizer {
     switch (key) {
 
       case "at-ref": return [ "@ref", attribute.value ];
+      case "at-attributes": return [ "@attributes", attribute.value ];
 
       default: return [ key, attribute.value ];
 
@@ -421,6 +457,27 @@ export default class InterimXML_CompatibleCodeNormalizer {
 
 
   /* ┅┅┅ Special Processings ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
+  private static generatePageDirective(elementNode: XMLDOM.Element): string {
+
+    if (
+      isNull(elementNode.firstChild) ||
+          elementNode.childNodes.length !== 1 ||
+          !isTextTypeNode(elementNode.firstChild) ||
+          isNull(elementNode.textContent)
+    ) {
+      Logger.throwErrorWithFormattedMessage({
+        errorType: "InvalidSyntaxError",
+        description: "The element with name \"rbp-page\" must have single child of text type.",
+        title: "Invalid Syntax",
+        occurrenceLocation: "interimXML_CompatibleCodeNormalizer.generatePageDirective(elementNode)"
+      });
+    }
+
+
+    return `@page "${ elementNode.textContent.trim() }"`;
+
+  }
+
   private static generateUsingDirective(elementNode: XMLDOM.Element): string {
 
     if (
@@ -431,7 +488,7 @@ export default class InterimXML_CompatibleCodeNormalizer {
     ) {
       Logger.throwErrorWithFormattedMessage({
         errorType: "InvalidSyntaxError",
-        description: "The element with name \"using\" must have single child of text type.",
+        description: "The element with name \"rbp-using\" must have single child of text type.",
         title: "Invalid Syntax",
         occurrenceLocation: "interimXML_CompatibleCodeNormalizer.generateUsingDirective(elementNode)"
       });
@@ -452,7 +509,7 @@ export default class InterimXML_CompatibleCodeNormalizer {
     ) {
       Logger.throwErrorWithFormattedMessage({
         errorType: "InvalidSyntaxError",
-        description: "The element with name \"inherits\" must have single child of text type.",
+        description: "The element with name \"rbp-inherits\" must have single child of text type.",
         title: "Invalid Syntax",
         occurrenceLocation: "interimXML_CompatibleCodeNormalizer.generateInheritsDirective(elementNode)"
       });
@@ -473,7 +530,7 @@ export default class InterimXML_CompatibleCodeNormalizer {
     ) {
       Logger.throwErrorWithFormattedMessage({
         errorType: "InvalidSyntaxError",
-        description: "The element with name \"layout\" must have single child of text type.",
+        description: "The element with name \"rpb-layout\" must have single child of text type.",
         title: "Invalid Syntax",
         occurrenceLocation: "interimXML_CompatibleCodeNormalizer.generateLayoutDirective(elementNode)"
       });

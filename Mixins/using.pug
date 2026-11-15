@@ -6,6 +6,12 @@ mixin using(polymorphicParameter)
 
   else if Array.isArray(polymorphicParameter)
 
-    each reference in polymorphicParameter
+    each polymorphicElement in polymorphicParameter
 
-      rbp-using= reference
+      if typeof polymorphicElement === "string"
+
+        rbp-using= polymorphicElement
+
+      else if Array.isArray(polymorphicElement)
+
+        rbp-using= `${ polymorphicElement[0] } = ${ polymorphicElement[1] }`

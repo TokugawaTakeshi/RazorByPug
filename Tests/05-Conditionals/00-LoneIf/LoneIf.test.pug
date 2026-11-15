@@ -1,0 +1,17 @@
+include ../../../Mixins.pug
+
+
+.RadioButton
+
+  .RadioButton-Ring
+
+  +If--RBP("label is not null")
+
+    label.RadioButton-Label(
+      for="@INPUT_ELEMENT_HTML_ID"
+    )
+      | @(label)
+
+    input.RadioButton-HiddenInputElement(
+      type="radio"
+    )

@@ -20,6 +20,13 @@ The output code is formatted.
 Currently, the formatting is not configurable.
 
 
+## Installation
+
+```
+npm i razor-by-pug -D -E
+```
+
+
 ## Writing of the Initial Code
 ### Including the Pug Mixins
 
@@ -40,16 +47,16 @@ All dynamic values must be wrapped with double quotes to be correctly processed.
 
 ```pug
 //- Do
-<button aria-label="@buttonScreenreaderGuidance">✓</button>
+<button aria-label="@buttonScreenReaderGuidance">✓</button>
 
 //- Don't: is is the invalid Pug syntax
-<button aria-label=@buttonScreenreaderGuidance>✓</button>
+<button aria-label=@buttonScreenReaderGuidance>✓</button>
 ```
 
 
 ### At-attributes
 
-The at-attributes like `@ref` are not XML-compatible.
+The at-attributes like `@ref` are not being processed by Pug.
 Specify the `at-` prefix instead of `@`:
 
 ```pug
@@ -168,20 +175,28 @@ Instead, this mixin outputs the `rbp-stylesheet` synthetic tag with the `asset` 
 #### <kbd>using</kbd>
 
 The [@using directive](https://learn.microsoft.com/en-us/aspnet/core/mvc/views/razor?view=aspnetcore-10.0#using).
-Accepts either a string with a single fully qualified name or an array of such names. 
+Accepts:
+
++ A string represents fully qualified name
++ An array of elements of the following types:
+  + A string represents fully qualified name
+  + An array of 2 elements for the generating of the using alias directive. 
+    For `@using A = X.Y.Z`, is must be [ "A", "X.Y.Z" ].
 
 <dl>
   <dt>Source Pug Code</dt>
   <dd><pre><code>
 +using([ 
   "YamatoDaiwa.Frontend.GUI_Components.Controls.Validatables.TextBox",
-  "YamatoDaiwa.Frontend.GUI_Components.Controls.Buttons.Plain"
+  "YamatoDaiwa.Frontend.GUI_Components.Controls.Buttons.Plain",
+  [ "TasksSharedState", "Client.SharedState.TasksSharedState" ]
 ])
   </code></pre></dd>
   <dt>Interim XML-compatible code</dt>
   <dd><pre><code>
 &lt;rbp-using&gt;YamatoDaiwa.Frontend.GUI_Components.Controls.Validatables.TextBox&gt;&lt;/rbp-using&gt;
 &lt;rbp-using&gt;YamatoDaiwa.Frontend.GUI_Components.Controls.Buttons.Plain&gt;&lt;/rbp-using&gt;
+&lt;rbp-using&gt;TasksSharedState = Client.SharedState.TasksSharedState&gt;&lt;/rbp-using&gt;
   </code></pre></dd>
   <dt>Output Razor Code</dt>
   <dd><pre><code>

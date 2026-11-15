@@ -1,0 +1,15 @@
+<div class="RadioButton">
+  <div class="RadioButton-Ring"></div>
+  @if (label is not null) {
+    <label
+      class="RadioButton-Label"
+      for="@INPUT_ELEMENT_HTML_ID"
+    >
+      @(label)
+    </label>
+    <input
+      class="RadioButton-HiddenInputElement"
+      type="radio"
+    />
+  }
+</div>

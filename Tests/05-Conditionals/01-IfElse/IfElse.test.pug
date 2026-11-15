@@ -1,0 +1,16 @@
+include ../../../Mixins.pug
+
+
+button(
+  type="button"
+)
+
+  +If--RBP("ChildContent is not null")
+
+    | @ChildContent
+
+  +Else--RBP
+
+    FolderIcon__Filled
+
+  span.TasksFoldersList-Item-InteractiveLabel-Text @label
